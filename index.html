@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大苑子｜線上點餐</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="brand-sub">SINCE 2001</p>
+          <h1>大苑子線上點餐</h1>
+          <p class="hero-text">依照你提供的菜單設計成可直接下單的線上版，支援分類瀏覽、冰熱/甜度/配料選擇與即時購物車結算。</p>
+        </div>
+        <div class="hero-badge">北部菜單</div>
+      </header>
+      <main class="layout">
+        <section class="menu-panel">
+          <div class="toolbar">
+            <input id="searchInput" type="search" placeholder="搜尋飲料名稱" />
+            <select id="categoryFilter"><option value="all">全部分類</option></select>
+          </div>
+          <div id="menuCategories" class="categories"></div>
+        </section>
+        <aside class="cart-panel">
+          <div class="cart-card sticky">
+            <h2>我的訂單</h2>
+            <p class="cart-tip">可調整杯型、甜度、冰塊與加料，右側會即時計算金額。</p>
+            <div id="cartItems" class="cart-items empty-state">尚未加入任何飲品。</div>
+            <div class="cart-summary">
+              <div><span>杯數</span><strong id="totalQty">0</strong></div>
+              <div><span>小計</span><strong id="subtotal">$0</strong></div>
+            </div>
+            <button id="submitOrderBtn" class="primary-btn">送出訂單資訊</button>
+            <textarea id="orderOutput" readonly placeholder="送出後，這裡會產生可複製的訂單摘要。"></textarea>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <template id="drinkCardTemplate">
+      <article class="drink-card">
+        <div class="drink-head">
+          <div>
+            <h3 class="drink-name"></h3>
+            <p class="drink-desc"></p>
+          </div>
+          <span class="drink-price"></span>
+        </div>
+        <div class="drink-actions">
+          <label>杯型<select class="size-select"></select></label>
+          <label>數量<input class="qty-input" type="number" min="1" value="1" /></label>
+          <label>甜度<select class="sugar-select"><option>正常糖</option><option>少糖</option><option>半糖</option><option>微糖</option><option>無糖</option></select></label>
+          <label>冰塊<select class="ice-select"><option>正常冰</option><option>少冰</option><option>微冰</option><option>去冰</option><option>溫</option><option>熱</option></select></label>
+          <label>加料<select class="topping-select"><option value="0">不加料</option><option value="10">珍珠 +$10</option><option value="10">仙草凍 +$10</option><option value="15">寒天晶球 +$15</option></select></label>
+          <button class="add-btn">加入訂單</button>
+        </div>
+      </article>
+    </template>
+    <script src="script.js"></script>
+  </body>
+</html>
